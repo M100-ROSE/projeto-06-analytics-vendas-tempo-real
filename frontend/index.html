@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Analytics de Vendas - Tempo Real</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <header class="header">
+            <h1>Analytics de Vendas - Tempo Real</h1>
+            <div class="indicator" id="live-indicator">Atualizando ao vivo</div>
+        </header>
+
+        <main class="main">
+            <!-- Cards -->
+            <section class="cards">
+                <div class="card" id="card-receita">
+                    <h2>Receita Total</h2>
+                    <p class="value">0,00</p>
+                </div>
+                <div class="card" id="card-ticket-medio">
+                    <h2>Ticket Médio</h2>
+                    <p class="value">0,00</p>
+                </div>
+                <div class="card" id="card-num-vendas">
+                    <h2>Nº Vendas</h2>
+                    <p class="value">0</p>
+                </div>
+            </section>
+
+            <!-- Gráfico de Receita por Dia (SVG) -->
+            <section class="chart-section">
+                <h2>Receita por Dia</h2>
+                <svg class="chart" width="100%" height="300" viewBox="0 0 600 300">
+                    <g class="axis">
+                        <line x1="50" y1="250" x2="550" y2="250" stroke="#333"/>
+                        <line x1="50" y1="250" x2="50" y2="50" stroke="#333"/>
+                    </g>
+                    <g class="bars">
+                        <!-- Bars generated dynamically -->
+                    </g>
+                    <g class="labels">
+                        <!-- Day labels generated dynamically -->
+                    </g>
+                </svg>
+            </section>
+
+            <!-- Top Produtos -->
+            <section class="top-products">
+                <h2>Top Produtos</h2>
+                <ul class="product-list" id="top-produtos-list">
+                    <li>Carregando...</li>
+                </ul>
+            </section>
+
+            <!-- Tabela de Vendas -->
+            <section class="sales-table">
+                <h2>Vendas</h2>
+                <form class="filters" id="filters-form" @submit.prevent="applyFilters">
+                    <input type="text" id="periodo" placeholder="Período (ex: 2026-01)">
+                    <input type="text" id="canal" placeholder="Canal (ex: web)">
+                    <button type="submit">Aplicar</button>
+                </form>
+                <table class="sales-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Produto</th>
+                            <th>Valor</th>
+                            <th>Data</th>
+                            <th>Canal</th>
+                        </tr>
+                    </thead>
+                    <tbody id="sales-table-body">
+                        <tr><td colspan="5" class="loading">Carregando vendas...</td></tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Formulário de Registro de Venda -->
+            <section class="sale-form">
+                <h2>Registrar Venda</h2>
+                <form class="sale-form" id="sale-form" @submit.prevent="registerSale">
+                    <input type="text" id="produto-id" placeholder="Produto ID" required>
+                    <input type="number" id="quantidade" placeholder="Quantidade" value="1" min="1" required>
+                    <input type="number" id="valor" placeholder="Valor Unitário" step="0.01" required>
+                    <input type="text" id="canal-venda" placeholder="Canal" required>
+                    <button type="submit">Registrar</button>
+                </form>
+            </section>
+
+            <!-- Cadastro de Produtos -->
+            <section class="product-form">
+                <h2>Cadastro de Produtos</h2>
+                <form class="product-form" id="product-form" @submit.prevent="registerProduct">
+                    <input type="text" id="produto-nome" placeholder="Nome" required>
+                    <input type="text" id="produto-categoria" placeholder="Categoria" required>
+                    <input type="number" id="produto-preco" placeholder="Preço" step="0.01" required>
+                    <button type="submit">Cadastrar</button>
+                </form>
+            </section>
+
+            <!-- Gerenciamento de Alertas -->
+            <section class="alerts">
+                <h2>Alertas</h2>
+                <form class="alert-form" id="alert-form" @submit.prevent="registerAlert">
+                    <input type="text" id="alert-descricao" placeholder="Descrição do alerta" required>
+                    <input type="text" id="alert-tipo" placeholder="Tipo (ex: estoque)" required>
+                    <input type="number" id="alert-limite" placeholder="Limite" step="0.01" required>
+                    <button type="submit">Criar Alerta</button>
+                </form>
+                <table class="alerts-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Descrição</th>
+                            <th>Tipo</th>
+                            <th>Limite</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="alerts-table-body">
+                        <tr><td colspan="5" class="loading">Carregando alertas...</td></tr>
+                    </tbody>
+                </table>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>© 2026 Projeto 06 - Analytics de Vendas</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

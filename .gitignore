@@ -1,0 +1,42 @@
+# Node.js / Vite (frontend)
+node_modules/
+dist/
+.next/
+.env
+.env.*
+.env.local
+.env.development
+.env.test
+.env.production
+!.env.example
+.vite
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Python / Django (backend)
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.coverage
+htmlcov/
+.pytest_cache/
+*.egg-info/
+*.egg
+
+# Data / Local
+data/
+backend/data/
+**/data/*.json
+*.db
+*.sqlite
+*.sqlite3
+
+# OS / Editor
+*.swp
+*~
+.idea/
+.vscode/
