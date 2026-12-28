@@ -18,8 +18,7 @@ ALLOWED_HOSTS = [h.strip() for h in os.environ.get("DJANGO_ALLOWED_HOSTS", "*").
 INSTALLED_APPS = [
     "django.contrib.contenttypes",
     "django.contrib.auth",
-    "vendas",
-    "analytics",
+    "apps.vendas.apps.VendasConfig",
 ]
 
 MIDDLEWARE = [

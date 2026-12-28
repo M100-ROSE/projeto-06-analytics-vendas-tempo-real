@@ -22,6 +22,5 @@ def handler500(request):
 
 
 urlpatterns = [
-    path("api/", include("vendas.urls")),
-    path("api/", include("analytics.urls")),
+    path("api/", include("apps.vendas.urls")),
 ]
